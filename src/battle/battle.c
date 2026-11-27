@@ -68,7 +68,36 @@ void *Func_80b63b0(void)
 }
 INCLUDE_ASM("asm/battle/battle/BattleMain.s");
 INCLUDE_ASM("asm/battle/battle/Func_80b6a60.s");
-INCLUDE_ASM("asm/battle/battle/Func_80b6ae0.s");
+extern int _GetFlag(int flag);
+extern unsigned char *_GetUnit(int);
+
+int Func_80b6ae0(short *out)
+{
+    int n;
+    int limit;
+    int id;
+
+    n = 0;
+    limit = 6;
+    if (out == 0)
+        return 0;
+    if (_GetFlag(0xb6 << 1) != 0)
+        limit = 3;
+    id = 0x80;
+    limit += 0x80;
+    if (id < limit) {
+        do {
+            if (_GetUnit(id)[0x12A] != 0) {
+                *out = id;
+                n++;
+                out++;
+            }
+            id++;
+        } while (id < limit);
+    }
+    *out = 0xFF;
+    return n;
+}
 INCLUDE_ASM("asm/battle/battle/Func_80b6b40.s");
 struct S80b6c08 { char pad[0x58]; short a[7]; short b[1]; };
 int Func_80b6c08(int mask, short *out)
@@ -129,7 +158,40 @@ unsigned int GetUnitDefaultColor(void) {
     return r1;
 }
 
-INCLUDE_ASM("asm/battle/battle/Func_80b6cdc.s");
+extern unsigned int GetEnemyAttackAnimUnk(unsigned int);
+unsigned int Func_80b6cdc(unsigned int arg0)
+{
+    int unk;
+    unsigned char *base;
+    int i;
+    int t;
+    int off;
+
+    unk = GetEnemyAttackAnimUnk(arg0);
+    base = (unsigned char *)iwram_3001e74;
+    i = 0;
+    off = 4;
+    if (*(short *)(base + off) != 0 || (unk == 0 && (*(short *)(base + 6) != 0))) {
+        do {
+            i++;
+            if (i > 5)
+                break;
+            off = i * 2 + 4;
+            if (*(short *)(base + off) != 0)
+                continue;
+            if (unk != 0)
+                break;
+            if (i > 4)
+                continue;
+            off = i * 2 + 6;
+            if (*(short *)(base + off) != 0)
+                continue;
+            break;
+        } while (1);
+    }
+    t = 6 ^ i;
+    return (unsigned int)((0 - t) | t) >> 31;
+}
 INCLUDE_ASM("asm/battle/battle/Func_80b6d30.s");
 INCLUDE_ASM("asm/battle/battle/Func_80b6e30.s");
 
