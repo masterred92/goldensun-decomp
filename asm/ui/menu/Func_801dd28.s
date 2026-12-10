@@ -169,8 +169,10 @@
 	.global .L367d0
 	.global .L367d6
 	.global .L36750
+	.global gData_08036750
 
 .L36750:
+gData_08036750:
 	.incrom 0x36750, 0x367c9
 .L367c9:
 	.incrom 0x367c9, 0x367cc

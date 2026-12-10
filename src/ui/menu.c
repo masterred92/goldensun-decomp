@@ -573,7 +573,38 @@ void Func_801c9c8(struct Menu801c9c8 *m)
 }
 INCLUDE_ASM("asm/ui/menu/rodata_rom_1aeec.s");
 
-INCLUDE_ASM("asm/ui/menu/Func_801ca1c.s");
+extern unsigned char gData_08036750[];
+
+void Func_801ca1c(unsigned char *dst)
+{
+    short t;
+    int add;
+    int r, g, b;
+
+    t = ((gState[0x205] + 12) % 24) << 2;
+    add = gState[0x206] - 7;
+    r = gData_08036750[(short)(t % 96)];
+    g = gData_08036750[(t + 32) % 96];
+    b = gData_08036750[(t + 64) % 96];
+    r += add;
+    g += add;
+    b += add;
+    if (r < 0)
+        r = 0;
+    if (g < 0)
+        g = 0;
+    if (b < 0)
+        b = 0;
+    if (r > 31)
+        r = 31;
+    if (g > 31)
+        g = 31;
+    if (b > 31)
+        b = 31;
+    *(unsigned short *)(dst + 0x576) = r;
+    *(unsigned short *)(dst + 0x578) = g;
+    *(unsigned short *)(dst + 0x57a) = b;
+}
 void Func_801cae0(int t)
 {
     extern unsigned short Func_801cbd4(int, int, int, int);
