@@ -1207,7 +1207,46 @@ void Func_80a9d84(void)
         }
     }
 }
-INCLUDE_ASM("asm/party_menu/party_menu/Func_80a9dc4.s");
+
+/* Partial view: menu cursor pointers at iwram_3001f2c + 0xc8. */
+struct PartyMenuCursors {
+    unsigned char pad0[0xc8];
+    unsigned char *cursors[5];
+};
+
+int Func_80a9dc4(unsigned char *flags)
+{
+    struct PartyMenuCursors *base = (struct PartyMenuCursors *)iwram_3001f2c;
+    int i;
+    int icon;
+
+    for (i = 0; i <= 4; i++) {
+        if (flags[i] != 0) {
+            switch (i) {
+            case 0:
+                icon = 0x10;
+                break;
+            case 1:
+                icon = 1;
+                break;
+            case 2:
+                icon = 2;
+                break;
+            case 3:
+                icon = 0xf;
+                break;
+            case 4:
+                icon = 7;
+                break;
+            default:
+                icon = 0;
+                break;
+            }
+            _Func_801bcd4(8, icon, base->cursors[i][0xe], 0);
+        }
+    }
+    return 1;
+}
 
 extern void Func_80a22f4(void);
 extern void Func_80a2144(int);
