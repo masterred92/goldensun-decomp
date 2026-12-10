@@ -48,7 +48,30 @@ void Func_809b588(void)
     *p = flag;
 }
 
-INCLUDE_ASM("asm/field/moves/avoid/Func_809b5dc.s");
+extern unsigned char Lconst_1[] __asm__(".Lconst_1");
+/* pooled literal (ldr r3, =1 in the original) */
+__asm__(".equ .Lconst_1, 0x1");
+extern void Func_809b450(unsigned char *p);
+
+void Func_809b5dc(unsigned char *p)
+{
+    short mode;
+    int count;
+    GlobalState *gs;
+
+    mode = *(short *)(p + 0x64);
+    count = (*(short *)(p + 0x66))++;
+    gs = &gState;
+    if (*(short *)((char *)gs + 0x1da) == (int)Lconst_1) {
+        if (count % 7 == 0)
+            Func_809b450(p);
+    } else {
+        if (count % 5 == 0)
+            Func_809b450(p);
+    }
+    if (mode == 1)
+        *(unsigned short *)(p + 6) += 0xc00;
+}
 
 extern void _Func_8019908(int, int);
 extern void _Func_801776c(int, int);
