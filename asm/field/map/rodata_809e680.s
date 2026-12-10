@@ -1,26 +1,4 @@
 	.include "macros.inc"
-	.include "gba.inc"
-
-.thumb_func_start GetSpriteVoiceEntry  @ 0x08091560
-	push	{lr}
-	mov	r2, r0
-	ldr	r0, =.L9e9f0
-	ldrh	r3, [r0]
-	mov	r1, #0
-	cmp	r3, r2
-	beq	.L9157c
-.L9156e:
-	add	r1, #1
-	add	r0, #4
-	cmp	r1, #0x81
-	bhi	.L9157c
-	ldrh	r3, [r0]
-	cmp	r3, r2
-	bne	.L9156e
-.L9157c:
-	pop	{r1}
-	bx	r1
-.func_end GetSpriteVoiceEntry
 
 	.section .rodata
 	.global gScript_0809e8ee
@@ -35,6 +13,7 @@
 	.global gScript_0809e87c
 	.global gScript_0809e680
 	.global gFieldMoveRanges
+	.global gSpriteVoiceTable
 
 gScript_0809e680:
 	.incrom 0x9e680, 0x9e686
@@ -60,5 +39,5 @@ gScript_0809e96e:
 	.incrom 0x9e96e, 0x9e9ae
 gScript_0809e9ae:
 	.incrom 0x9e9ae, 0x9e9f0
-.L9e9f0:
+gSpriteVoiceTable:
 	.incrom 0x9e9f0, 0x9ebfc

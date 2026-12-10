@@ -795,7 +795,26 @@ void Func_8091550(void) {
     Func_800439c(Func_80912b8);
 }
 
-INCLUDE_ASM("asm/field/map/GetSpriteVoiceEntry.s");
+extern unsigned short gSpriteVoiceTable[];
+
+unsigned int GetSpriteVoiceEntry(spriteID) unsigned int spriteID; {
+    unsigned short *p;
+    unsigned int i;
+
+    p = gSpriteVoiceTable;
+    i = 0;
+    if (*p != spriteID) {
+        do {
+            i++;
+            p += 2;
+            if (i > 0x81)
+                break;
+        } while (*p != spriteID);
+    }
+    return (unsigned int)p;
+}
+
+INCLUDE_ASM("asm/field/map/rodata_809e680.s");
 
 
 unsigned int MapActor_GetSpriteID(actorID) unsigned int actorID; {
