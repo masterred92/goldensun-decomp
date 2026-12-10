@@ -28,6 +28,7 @@ extern int _FILE_f1;
 #define FILE_f1 ((int)&_FILE_f1)
 #include "gba/io.h"
 #include "interrupt.h"
+#include "sprite.h"
 extern void SetIntrHandler(unsigned int, unsigned int, void *);
 extern unsigned int Func_8017658(unsigned int, unsigned int, unsigned int, unsigned int);
 extern unsigned int Func_8017364(void);
@@ -91,7 +92,53 @@ void Func_801ff58(void)
     }
 }
 
-INCLUDE_ASM("asm/ui/save_menu/Func_801ffd8.s");
+extern short StartTask(void *task, unsigned int priority);
+extern struct Sprite *_CreateSprite(int id);
+extern int _Sprite_SetAnim(struct Sprite *sprite, int anim);
+extern int gData_08073854[];
+extern void Func_80200cc(void);
+struct SaveMenu801ffd8 {
+    unsigned char pad0[0x224];
+    struct Sprite *spr[4];
+    short x[4];
+    short y[4];
+};
+struct SaveMenuCursorPos {
+    unsigned char pad0[0xc];
+    unsigned short x;
+    unsigned short y;
+};
+void Func_801ffd8(struct SaveMenuCursorPos *pos, int dx, int dy)
+{
+    extern struct SaveMenu801ffd8 *iwram_3001f2c__k13 __asm__("iwram_3001f2c");
+    struct SaveMenu801ffd8 *s = iwram_3001f2c__k13;
+    struct Sprite *spr;
+    struct Sprite **pspr;
+    short *pos_xy;
+    int i;
+    int off;
+
+    if (pos == 0)
+        return;
+    pos_xy = s->x;
+    i = 0;
+    off = 0;
+    pspr = s->spr;
+    for (; i < 4; i++) {
+        spr = _CreateSprite(gData_08073854[i]);
+        if (spr != 0) {
+            _Sprite_SetAnim(spr, 2);
+            spr->flags = 0;
+            spr->oam.priority = 0;
+        }
+        *pspr++ = spr;
+        pos_xy[0] = (pos->x + dx + off) * 8 + 0x10;
+        pos_xy[4] = (pos->y + dy) * 8 + 0x10;
+        off += 3;
+        pos_xy++;
+    }
+    StartTask(Func_80200cc, 0xc80);
+}
 
 extern void Func_80200cc(void);
 struct SaveMenu8020088 {
