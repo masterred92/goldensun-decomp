@@ -25,7 +25,42 @@ void LoadUIIcon(int dst, int idx)
     free(buf);
 }
 
-INCLUDE_ASM("asm/ui/menus/menu_bars/AddMenuBarOption.s");
+extern int AllocSpriteSlot(void);
+struct MenuBarOption {
+    unsigned char pad0[0xc];
+    short x;
+    short y;
+    unsigned short pad10;
+    unsigned short slot;
+};
+struct MenuBar {
+    struct MenuBarOption options[6];
+    void *box;
+    unsigned char pad7c[0x8];
+    unsigned char icons[8];
+    short cur;
+    short count;
+};
+extern struct MenuBar *iwram_3001f38__mb __asm__("iwram_3001f38");
+
+void AddMenuBarOption(unsigned int option)
+{
+    struct MenuBar *s = iwram_3001f38__mb;
+    int n = s->count;
+    int slot;
+    struct MenuBarOption *opt;
+
+    if (n > 5)
+        return;
+    s->count++;
+    opt = &s->options[n];
+    slot = AllocSpriteSlot();
+    LoadUIIcon(slot, option);
+    opt->x = n * 24 + 0x20;
+    opt->y = 0x88;
+    opt->slot = slot;
+    s->icons[n] = option;
+}
 
 INCLUDE_ASM("asm/ui/menus/menu_bars/Func_8028808.s");
 
