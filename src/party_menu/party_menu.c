@@ -96,7 +96,35 @@ void Func_80a14f0(int arg0, unsigned int arg1, unsigned int arg2, unsigned int a
     _Func_801e9d4(arg0, i, arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("asm/party_menu/party_menu/Func_80a153c.s");
+extern char gText_HP[];
+extern char gText_Slash[];
+extern char gText_PP[];
+extern void _Func_801e8b0(char *str, unsigned int box, int x, int y);
+extern void _UIDrawText(char *str, unsigned int box, int x, int y);
+extern void _SetTextColor(int);
+
+void Func_80a153c(unsigned char *stats, unsigned int box)
+{
+    int n;
+
+    _Func_801e8b0(gText_HP, box, 0, 0x28);
+    _UIDrawText(gText_Slash, box, 0x30, 0x28);
+    n = *(short *)(stats + 0x34);
+    Func_80a14f0(n, box, 0x58, 0x28);
+    n = *(short *)(stats + 0x38);
+    if (n < *(short *)(stats + 0x34) >> 2)
+        _SetTextColor(4);
+    if (n == 0)
+        _SetTextColor(2);
+    Func_80a14f0(n, box, 0x30, 0x28);
+    _SetTextColor(0xf);
+    _Func_801e8b0(gText_PP, box, 0, 0x30);
+    _UIDrawText(gText_Slash, box, 0x30, 0x30);
+    n = *(short *)(stats + 0x3a);
+    Func_80a14f0(n, box, 0x30, 0x30);
+    n = *(short *)(stats + 0x36);
+    Func_80a14f0(n, box, 0x58, 0x30);
+}
 INCLUDE_ASM("asm/party_menu/party_menu/Func_80a15f0.s");
 
 extern unsigned char GFX_UICursor_Copy[] __asm__("GFX_UICursor_Copy");

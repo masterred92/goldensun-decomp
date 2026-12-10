@@ -148,12 +148,18 @@
 
 	.section .rodata.rom_a1050_c_c_c
 	.global .Laf20c
+	.global gText_HP
+	.global gText_Slash
+	.global gText_PP
 
 .Laf20c:
 	.incrom 0xaf20c, 0xaf210
 .Laf210:
+gText_HP:
 	.incrom 0xaf210, 0xaf214
 .Laf214:
+gText_Slash:
 	.incrom 0xaf214, 0xaf218
 .Laf218:
+gText_PP:
 	.incrom 0xaf218, 0xaf21c
