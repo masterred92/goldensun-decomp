@@ -547,7 +547,31 @@ unsigned int Func_80122ac(unsigned int arg0, unsigned int arg1)
 	return -1;
 }
 
-INCLUDE_ASM("asm/field_engine/field/map_data/Func_80122c8.s");
+extern unsigned char gData_0801353c[];
+extern unsigned int ewram_2020000[];
+
+int Func_80122c8(int *pos, unsigned int *type)
+{
+    int base;
+    int off;
+    int x;
+    int z;
+    unsigned int *tile;
+    unsigned int t;
+
+    base = Func_8012204((unsigned int)pos);
+    off = 0;
+    x = (pos[0] / 0x200000) & 0x1f;
+    z = (pos[2] / 0x200000) & 0x1f;
+    tile = &ewram_2020000[x + (z << 5)];
+    if (((unsigned char *)tile)[3] & 0x80)
+        off = 0x10;
+    t = (*tile << 1) >> 25;
+    *type = t;
+    if (t == 0x15)
+        off = 0x20;
+    return gData_0801353c[off + base];
+}
 
 void Func_8012330(int arg0, int arg1, int arg2)
 {
