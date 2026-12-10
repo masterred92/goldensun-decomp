@@ -619,7 +619,43 @@ void Func_801cae0(int t)
 }
 INCLUDE_ASM("asm/ui/menu/Func_801cbd4.s");
 INCLUDE_ASM("asm/ui/menu/Func_801cc50.s");
-INCLUDE_ASM("asm/ui/menu/SetUIColor.s");
+extern unsigned short Func_801cc50(short *rgb, int a, int b, int c);
+
+void SetUIColor(int hour, int brightness)
+{
+    short t;
+    short adj;
+    short r, g, b;
+    short rgb[3];
+
+    t = ((hour + 12) % 24) << 2;
+    adj = brightness - 7;
+    r = gData_08036750[(short)(t % 96)] + adj;
+    g = gData_08036750[(t + 32) % 96] + adj;
+    b = gData_08036750[(t + 64) % 96] + adj;
+    if (r < 0)
+        r = 0;
+    if (r > 31)
+        r = 31;
+    if (g < 0)
+        g = 0;
+    if (g > 31)
+        g = 31;
+    if (b < 0)
+        b = 0;
+    if (b > 31)
+        b = 31;
+    rgb[0] = r;
+    rgb[1] = g;
+    rgb[2] = b;
+    *(unsigned short *)0x50001e8 = Func_801cc50(rgb, 0xeeee, 0xcccc, 0x11110);
+    *(unsigned short *)0x50001ea = Func_801cc50(rgb, 0xd555, 0xbbbb, 0xeeee);
+    *(unsigned short *)0x50001ec = Func_801cc50(rgb, 0xbbbb, 0xaaaa, 0xcccc);
+    *(unsigned short *)0x50001ee = Func_801cc50(rgb, 0xa221, 0x9999, 0xaaaa);
+    *(unsigned short *)0x50001f0 = Func_801cc50(rgb, 0x10888, 0xdddd, 0x13333);
+    *(unsigned short *)0x50001f2 = Func_801cc50(rgb, 0x12221, 0xeeee, 0x15555);
+    *(unsigned short *)0x50001f4 = Func_801cc50(rgb, 0x13bbb, 0x10000, 0x17777);
+}
 
 void Func_801ce48(unsigned char *p) {
     unsigned short *c = (unsigned short *)(p + 0x574);
