@@ -202,7 +202,25 @@ void Func_80958a8(void) {
     StartTask(Func_8095884, 0xc8 << 4);
 }
 
-INCLUDE_ASM("asm/field/weather/Func_80958e4.s");
+extern void Func_809bb34(unsigned char *p);
+extern void gfree(int);
+extern void WaitFrames(int);
+
+void Func_80958e4(void) {
+    unsigned char *p;
+    int i;
+    unsigned int base;
+
+    base = iwram_3001f30;
+    StopTask(Func_8095884);
+    for (i = 0; i < 0x18; i++) {
+        p = (unsigned char *)(base + 0x58 + i * 0x48);
+        if (*(signed char *)(p + 0x45) != 0)
+            Func_809bb34(p);
+    }
+    gfree(0x38);
+    WaitFrames(1);
+}
 
 void Func_809592c(unsigned int arg0) {
     unsigned short val;
