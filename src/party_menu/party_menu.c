@@ -719,7 +719,22 @@ INCLUDE_ASM("asm/party_menu/party_menu/Func_80a414c.s");
 INCLUDE_ASM("asm/party_menu/party_menu/Func_80a448c.s");
 INCLUDE_ASM("asm/party_menu/party_menu/Func_80a45cc.s");
 INCLUDE_ASM("asm/party_menu/party_menu/Func_80a46b4.s");
-INCLUDE_ASM("asm/party_menu/party_menu/Func_80a4754.s");
+extern int _GetItemInfo(int item);
+extern unsigned int Random(void);
+extern int _BreakItem(int, int);
+
+void Func_80a4754(void)
+{
+    unsigned char *b = (unsigned char *)iwram_3001f2c;
+
+    if (((unsigned char *)_GetItemInfo(*(unsigned short *)(b + 0x178) & 0x1ff))[0xc] == 2 && Random() < 0x2000) {
+        _BreakItem(b[0x21a], *(unsigned short *)(b + 0x174));
+        _PlaySound(0x8a);
+        Func_80a1d08(0xb86, 0, -1);
+    }
+}
+
+INCLUDE_ASM("asm/party_menu/party_menu/rodata_af294.s");
 
 extern void Func_80a4924(unsigned int, unsigned int);
 int Func_80a47b4(int idx)
