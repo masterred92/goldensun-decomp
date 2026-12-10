@@ -207,7 +207,35 @@ void DeleteSprite(struct Sprite *sprite)
         DeleteSpriteLayer(*layers++);
     DMA3_CLEAR(sprite, sizeof(struct Sprite));
 }
-INCLUDE_ASM("asm/field_engine/sprite/sprite/Func_800be20.s");
+int Func_800be20(int sprite, unsigned int anim, int frames)
+{
+    unsigned char *info;
+    unsigned char *p;
+    int total;
+    unsigned int op;
+    int arg;
+
+    total = 0;
+    info = (unsigned char *)_GetSpriteInfo(sprite);
+    if (anim >= info[5])
+        return 0;
+    p = (*(unsigned char ***)(info + 0x10))[anim];
+    for (;;) {
+        op = p[0];
+        arg = p[1];
+        p += 2;
+        if (op == 0xfe || op == 0xf1 || op == 0xfd || op == 0xef)
+            break;
+        if (op == 0xf5 || op == 0xff || op <= 0xee) {
+            total += arg;
+            if (--frames == 0)
+                break;
+        }
+    }
+    return total;
+}
+
+INCLUDE_ASM("asm/field_engine/sprite/sprite/rodata_12f20.s");
 
 INCLUDE_ASM("asm/field_engine/sprite/sprite/Func_800be70.s");
 
