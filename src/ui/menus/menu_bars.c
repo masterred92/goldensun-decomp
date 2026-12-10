@@ -145,7 +145,50 @@ unsigned int Func_802899c(unsigned int r0, unsigned int r1)
     return r1;
 }
 
-INCLUDE_ASM("asm/ui/menus/menu_bars/Func_80289e8.s");
+extern int Func_801f77c(void);
+extern short ewram_200200c;
+extern short ewram_2002010;
+extern signed char gData_0803740f[][6];
+
+int Func_80289e8(void)
+{
+    int type = 0;
+    int sel = 0;
+    int r;
+    int ret;
+
+    r = Func_801f77c();
+    if (r < 0)
+        return -1;
+    if (r == 0)
+        return 0;
+    if (r == 3)
+        type = 1;
+    else if (r == 0x67)
+        type = 2;
+    else if (r > 0x64)
+        type = 3;
+    else
+        sel = 1;
+    Func_80284dc();
+    if (type == 0 || type == 3)
+        AddMenuBarOption(0x15);
+    if (type == 0 || type == 1)
+        AddMenuBarOption(0x16);
+    if (type == 0 || type == 3)
+        AddMenuBarOption(0x17);
+    AddMenuBarOption(0x18);
+    if (ewram_200200c != 0)
+        AddMenuBarOption(0x1d);
+    if (ewram_2002010 != 0)
+        AddMenuBarOption(0x1e);
+    Func_8028808(0x11, 7, 0);
+    ret = Func_8028574(sel);
+    Func_802851c();
+    if (ret >= 0)
+        ret = gData_0803740f[type][ret];
+    return ret;
+}
 
 INCLUDE_ASM("asm/ui/menus/menu_bars/Func_8028aa8.s");
 

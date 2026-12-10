@@ -20,6 +20,7 @@
 	.global .L373f7
 	.global .L37403
 	.global .L3740f
+	.global gData_0803740f
 	.global .L37428
 	.global .L3742c
 
@@ -50,6 +51,7 @@ GFX_ClassChangeArrow:
 .L37403:
 	.incrom 0x37403, 0x3740f
 .L3740f:
+gData_0803740f:
 	.incrom 0x3740f, 0x37428
 .L37428:
 	.incrom 0x37428, 0x3742c
