@@ -40,6 +40,9 @@ struct MenuBar {
     unsigned char icons[8];
     short cur;
     short count;
+    short boxWidth;
+    short valueBase;
+    short boxY;
 };
 extern struct MenuBar *iwram_3001f38__mb __asm__("iwram_3001f38");
 
@@ -64,7 +67,25 @@ void AddMenuBarOption(unsigned int option)
 
 INCLUDE_ASM("asm/ui/menus/menu_bars/Func_8028808.s");
 
-INCLUDE_ASM("asm/ui/menus/menu_bars/Func_80288a8.s");
+extern void *CreateUIBox(int x, int y, int w, int h, int flags);
+
+void Func_80288a8(int x, int y, int w, int base)
+{
+    struct MenuBar *s = iwram_3001f38__mb;
+    int i;
+    struct MenuBarOption *opt;
+
+    s->boxWidth = w + 2;
+    s->valueBase = base;
+    s->boxY = y;
+    for (i = 0; i < s->count; i++) {
+        opt = &s->options[i];
+        opt->y = y * 8;
+        opt->x = x * 8;
+        x += 3;
+    }
+    s->box = CreateUIBox(x, y, s->boxWidth, 3, 2);
+}
 
 extern signed char L373f7_[][6] __asm__(".L373f7");
 extern signed char L37403_[][6] __asm__(".L37403");
