@@ -220,7 +220,52 @@ unsigned int GetWeaponType(unsigned int weaponID)
 
 INCLUDE_ASM("asm/battle/battle/rodata.s");
 
-INCLUDE_ASM("asm/battle/battle/GetWeaponSpriteID.s");
+extern int _GetEquippedItem(int unit, int type);
+extern unsigned short gWeaponSpriteIDs_c2a1c[];
+extern unsigned short gWeaponSpriteIDs_c2a2a[];
+extern unsigned short gWeaponSpriteIDs_c2a38[];
+extern unsigned short gWeaponSpriteIDs_c2a46[];
+extern unsigned short gWeaponSpriteIDs_c2a54[];
+
+struct UnitEquipView {
+    unsigned char pad0[0xd8];
+    unsigned short items[16];  /* struct Unit 0x0d8 (rpg.h) */
+};
+
+int GetWeaponSpriteID(int id)
+{
+    unsigned char *unit;
+    int item;
+    int type;
+    int sprite;
+
+    unit = _GetUnit(id);
+    item = _GetEquippedItem(id, 1);
+    sprite = 0;
+    if (item >= 0) {
+        type = GetWeaponType(((struct UnitEquipView *)unit)->items[item] & 0x1ff);
+        switch (unit[0x128]) {
+        case 0:
+            sprite = gWeaponSpriteIDs_c2a1c[type];
+            break;
+        case 1:
+            sprite = gWeaponSpriteIDs_c2a2a[type];
+            break;
+        case 2:
+            sprite = gWeaponSpriteIDs_c2a38[type];
+            break;
+        case 3:
+            sprite = gWeaponSpriteIDs_c2a46[type];
+            break;
+        case 5:
+            sprite = gWeaponSpriteIDs_c2a54[type];
+            break;
+        }
+    }
+    return sprite;
+}
+
+INCLUDE_ASM("asm/battle/battle/rodata_c2a1c.s");
 
 INCLUDE_ASM("asm/battle/battle/Func_80b6f44.s");
 
