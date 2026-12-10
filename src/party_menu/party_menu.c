@@ -752,7 +752,26 @@ int Func_80a47b4(int idx)
 }
 INCLUDE_ASM("asm/party_menu/party_menu/Func_80a4800.s");
 INCLUDE_ASM("asm/party_menu/party_menu/Func_80a4924.s");
-INCLUDE_ASM("asm/party_menu/party_menu/Func_80a4db4.s");
+extern char gText_Plus[];
+extern char gText_Minus[];
+extern void _Func_801ea08(int value, int digits, unsigned int box, int x, int y);
+extern void _UIDrawText(char *str, unsigned int box, int x, int y);
+
+void Func_80a4db4(int value, int unused, unsigned int box, int x, int y)
+{
+    int width;
+
+    _Func_801ea08(value, 3, box, x, y);
+    width = 1;
+    if ((value < 0 ? -value : value) > 9)
+        width = 2;
+    if ((value < 0 ? -value : value) > 99)
+        width = 3;
+    if (value > 0)
+        _UIDrawText(gText_Plus, box, x - width * 8 + 0x10, y);
+    else
+        _UIDrawText(gText_Minus, box, x - width * 8 + 0x10, y);
+}
 
 extern unsigned char iwram_3001f2c__a5[] __asm__("iwram_3001f2c");
 
