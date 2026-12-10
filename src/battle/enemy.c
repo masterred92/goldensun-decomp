@@ -6,7 +6,32 @@ INCLUDE_ASM("asm/battle/enemy/Func_80c1c54.s");
 INCLUDE_ASM("asm/battle/enemy/Func_80c1df4.s");
 INCLUDE_ASM("asm/battle/enemy/Func_80c1ebc.s");
 INCLUDE_ASM("asm/battle/enemy/Func_80c1f50.s");
-INCLUDE_ASM("asm/battle/enemy/Func_80c1fa8.s");
+struct EnemyGroup {
+    unsigned char unk0;
+    unsigned char enemies[5];
+    unsigned char unk6[5];
+    unsigned char present[5];
+};
+extern struct EnemyGroup gEnemyGroupTable[];
+extern unsigned int Random(void);
+
+int Func_80c1fa8(unsigned int id)
+{
+    int list[5];
+    int n;
+    int i;
+    struct EnemyGroup *g;
+
+    n = 0;
+    if (id >= 0x17c)
+        id = 1;
+    g = &gEnemyGroupTable[id];
+    for (i = 0; i < 5; i++) {
+        if (g->present[i])
+            list[n++] = g->enemies[i] + 8;
+    }
+    return list[(Random() * n) >> 16];
+}
 INCLUDE_ASM("asm/battle/enemy/LoadEnemyGroup.s");
 
 extern unsigned char Lc7420[] __asm__(".Lc7420");

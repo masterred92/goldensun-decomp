@@ -2,11 +2,13 @@
 
 	.section .rodata
 	.global .Lc5c38
+	.global gEnemyGroupTable
 	.global .Lc5c48
 	.global .Lc73f8
 	.global .Lc7420
 
 .Lc5c38:
+gEnemyGroupTable:
 	.incrom 0xc5c38, 0xc5c48
 .Lc5c48:
 	.incrom 0xc5c48, 0xc73f8
