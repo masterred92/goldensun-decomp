@@ -329,7 +329,32 @@ void Func_80219c8(unsigned int arg0)
     Func_8021950(0x6000240, r5, (void *)(arg0 + 0x20), r6);
 }
 
-INCLUDE_ASM("asm/ui/save_menu/Func_8021a18.s");
+extern unsigned short gData_080372c0[];
+
+void Func_8021a18(unsigned short *dest)
+{
+    int j, k, m, n;
+    unsigned short *src;
+    unsigned short *d;
+    unsigned int v, out;
+
+    for (j = 0; j < 2; j++) {
+        for (k = 0; k < 10; k++) {
+            d = dest + (j * 10 + k) * 16;
+            src = (unsigned short *)(0x6000600 + k * 32);
+            for (m = 0; m < 16; m++) {
+                v = *src++;
+                out = 0;
+                for (n = 0; n < 4; n++) {
+                    unsigned int nibble = gData_080372c0[(v & 0xf) + j * 16] << (n * 4);
+                    v >>= 4;
+                    out |= nibble;
+                }
+                *d++ = out;
+            }
+        }
+    }
+}
 
 int Func_8021ab0(unsigned int iconID, unsigned int slot)
 {

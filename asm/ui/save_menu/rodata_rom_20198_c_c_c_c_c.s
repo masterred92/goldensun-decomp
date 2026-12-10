@@ -11,6 +11,7 @@
 	.global GFX_MoveRangeIcons
 	.global GFX_PageNumberArrows
 	.global .L372c0
+	.global gData_080372c0
 	.global .L371e0
 
 .L371e0:
@@ -32,6 +33,7 @@ GFX_MoveRangeIcons:
 GFX_PageNumberArrows:
 	.incrom 0x37280, 0x372c0
 .L372c0:
+gData_080372c0:
 	.incrom 0x372c0, 0x37300
 .L37300:
 	.incrom 0x37300, 0x37308
