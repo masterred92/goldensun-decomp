@@ -3,7 +3,7 @@
 extern void Func_801c2d0(void);
 extern void Func_80284dc(void);
 extern void AddMenuBarOption(unsigned int option);
-extern void Func_8028808(unsigned int arg0, unsigned int arg1, unsigned int arg2);
+extern void Func_8028808(int y, int w, int base);
 extern unsigned int Func_80286a0(unsigned int arg0, unsigned int arg1);
 extern void Func_802851c(void);
 extern void Func_801c2e4(void);
@@ -65,9 +65,28 @@ void AddMenuBarOption(unsigned int option)
     s->icons[n] = option;
 }
 
-INCLUDE_ASM("asm/ui/menus/menu_bars/Func_8028808.s");
-
 extern void *CreateUIBox(int x, int y, int w, int h, int flags);
+
+void Func_8028808(int y, int w, int base)
+{
+    struct MenuBar *s = iwram_3001f38__mb;
+    int i;
+    int n;
+    int x;
+
+    s->boxWidth = w + 2;
+    s->valueBase = base;
+    s->boxY = y;
+    n = s->count;
+    x = 15 - (n * 3 + s->boxWidth * 2 / 3) / 2;
+    for (i = 0; i < s->count; i++) {
+        struct MenuBarOption *opt = &s->options[i];
+        opt->x = x * 8;
+        opt->y = y * 8;
+        x += 3;
+    }
+    s->box = CreateUIBox(x, y, s->boxWidth, 3, 2);
+}
 
 void Func_80288a8(int x, int y, int w, int base)
 {
