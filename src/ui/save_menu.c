@@ -190,7 +190,25 @@ void Func_80200cc(void)
     }
 }
 
-INCLUDE_ASM("asm/ui/save_menu/Func_8020150.s");
+struct SaveMenu8020150 {
+    unsigned char pad0[0x28];
+    signed char values[4];
+};
+extern void Func_801e9d4(int value, int digits, unsigned int box, int x, int y);
+
+void Func_8020150(unsigned int box, struct SaveMenu8020150 *data)
+{
+    int i;
+    int x;
+
+    if (box == 0)
+        return;
+    x = 0;
+    for (i = 0; i < 4; i++) {
+        Func_801e9d4(data->values[i], 2, box, x, 0x10);
+        x += 0x18;
+    }
+}
 
 INCLUDE_ASM("asm/ui/save_menu/Func_8020198.s");
 
